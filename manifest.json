@@ -1,0 +1,9 @@
+{
+  "name": "Digital World Railway Group D Test",
+  "short_name": "DW Railway D",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#0b4da2",
+  "icons": []
+}

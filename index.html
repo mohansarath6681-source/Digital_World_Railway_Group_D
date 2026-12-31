@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b4da2">
+<title>Digital World Railway Group D Test</title><link rel="manifest" href="manifest.json">
+<style>
+:root{--blue:#0b4da2;--light:#eaf2ff;--ink:#172033;--muted:#64748b;--green:#13804a;--red:#c53030}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;background:#f3f6fb;color:var(--ink)}
+header{background:linear-gradient(135deg,#073477,#1478d4);color:white;padding:20px 16px 24px}
+.wrap{max-width:850px;margin:auto;padding:0 14px}h1{font-size:22px;margin:0 0 5px}.sub{opacity:.9;font-size:13px}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:2px solid #fff;border-radius:12px;font-weight:900;margin-right:10px}
+.brand{display:flex;align-items:center}.hero{margin-top:18px;font-size:14px}
+main{max-width:850px;margin:16px auto;padding:0 14px}.panel{background:white;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 18px #18345b0d}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--light);border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--blue)}.stat small{font-size:12px;color:var(--muted)}
+h2{font-size:18px;margin:0 0 12px}.sets{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.set{border:1px solid #d8e2f1;background:white;border-radius:10px;padding:12px 4px;font-weight:700;color:var(--blue);cursor:pointer}.set:active,button:active{transform:scale(.98)}
+button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:650;cursor:pointer;background:var(--blue);color:white}.secondary{background:#e8eef8;color:#17365f}.full{width:100%}.muted{color:var(--muted);font-size:13px}
+.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.pill{background:#edf4ff;color:var(--blue);padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--red)}
+.progress{height:7px;background:#e7edf5;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;background:#1680d8;width:0}
+.option{display:flex;gap:10px;align-items:flex-start;border:1px solid #dce4ef;padding:12px;border-radius:11px;margin:9px 0;cursor:pointer}.option input{margin-top:4px;accent-color:var(--blue)}.option.selected{background:#eef5ff;border-color:#3988db}
+.actions{display:flex;gap:8px;justify-content:space-between;margin-top:15px}.actions button{flex:1}
+.hidden{display:none!important}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.resultnum{font-size:32px;font-weight:850;color:var(--blue)}.review{border-bottom:1px solid #e8edf4;padding:12px 0}.correct{color:var(--green);font-weight:700}.wrong{color:var(--red);font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(min-width:600px){.sets{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div class="logo">DW</div><div><h1>DIGITAL WORLD</h1><div class="sub">Railway Group D • Online Mock Test</div></div></div>
+ <div class="hero">60 Practice Sets · प्रत्येक सेट में 50 MCQ · हिंदी माध्यम</div>
+</div></header>
+<main>
+<section id="home">
+ <div class="panel stats"><div class="stat"><b>60</b><small>कुल सेट</small></div><div class="stat"><b>50</b><small>प्रश्न / सेट</small></div><div class="stat"><b>3000</b><small>प्रश्न स्लॉट</small></div></div>
+ <div class="panel"><h2>टेस्ट के नियम</h2>
+  <div class="muted">समय: 90 मिनट · सही उत्तर: +1 अंक · गलत उत्तर: −⅓ अंक · अनुत्तरित: 0 अंक</div>
+  <p class="muted">विषय: GK 15, GS 15, गणित 10 और रीजनिंग 10 प्रश्न। टेस्ट जमा करने के बाद स्कोर और उत्तर देख सकते हैं।</p>
+  <p class="muted">नोट: यह अभ्यास ऐप है, आधिकारिक रेलवे ऐप नहीं। प्रश्न अभ्यास हेतु हैं; परीक्षा से पहले नवीनतम आधिकारिक पाठ्यक्रम/सूचना देखें।</p>
+ </div>
+ <div class="panel"><div class="topline"><h2>अपना सेट चुनें</h2><span class="pill">FREE ACCESS</span></div><div class="sets" id="sets"></div></div>
+</section>
+<section id="test" class="hidden">
+ <div class="panel"><div class="qhead"><div><b id="setTitle">Set 1</b><div class="muted" id="subject">सामान्य ज्ञान</div></div><div class="timer" id="timer">90:00</div></div><div class="progress"><div class="bar" id="bar"></div></div><div class="topline"><span class="muted" id="qcount">प्रश्न 1/50</span><span class="pill" id="answered">हल किए: 0</span></div></div>
+ <div class="panel"><h2 id="question"></h2><div id="options"></div><div class="actions"><button class="secondary" id="prev">पिछला</button><button id="next">अगला</button></div></div>
+ <div class="panel grid2"><button class="secondary" id="mark">बाद में देखें</button><button id="submit">टेस्ट जमा करें</button></div>
+</section>
+<section id="result" class="hidden">
+ <div class="panel"><h2>टेस्ट परिणाम</h2><div class="resultnum" id="score">0</div><div class="muted" id="summary"></div><div class="grid2" style="margin-top:14px"><div class="stat"><b id="right">0</b><small>सही</small></div><div class="stat"><b id="wrong">0</b><small>गलत</small></div><div class="stat"><b id="skip">0</b><small>छोड़े</small></div><div class="stat"><b id="percent">0%</b><small>प्रतिशत</small></div></div><button class="full" style="margin-top:14px" id="reviewBtn">उत्तर और व्याख्या देखें</button><button class="full secondary" style="margin-top:8px" id="homeBtn">सभी सेट पर जाएँ</button></div>
+ <div class="panel hidden" id="review"><h2>उत्तर समीक्षा</h2><div id="reviewList"></div></div>
+</section>
+</main><footer>Digital World Computer Education Center · अभ्यास करें, बेहतर तैयारी करें</footer>
+<script>
+const gk = [
+["भारत की राजधानी क्या है?","नई दिल्ली",["मुंबई","कोलकाता","चेन्नई"],"भारत की राजधानी नई दिल्ली है।"],
+["भारतीय संविधान कब लागू हुआ?","26 जनवरी 1950",["15 अगस्त 1947","26 नवंबर 1949","2 अक्टूबर 1950"],"संविधान 26 जनवरी 1950 को लागू हुआ।"],
+["भारत का राष्ट्रीय पशु कौन है?","बाघ",["शेर","हाथी","हिरण"],"बाघ भारत का राष्ट्रीय पशु है।"],
+["भारत का राष्ट्रीय गान किसने लिखा?","रवीन्द्रनाथ टैगोर",["बंकिमचंद्र चट्टोपाध्याय","महात्मा गांधी","सरोजिनी नायडू"],"जन गण मन के रचयिता रवीन्द्रनाथ टैगोर हैं।"],
+["लोकसभा का सामान्य कार्यकाल कितना होता है?","5 वर्ष",["4 वर्ष","6 वर्ष","7 वर्ष"],"लोकसभा का सामान्य कार्यकाल 5 वर्ष है।"],
+["भारत में हरित क्रांति का संबंध किससे है?","कृषि उत्पादन",["दुग्ध उत्पादन","मत्स्य उत्पादन","औद्योगिक उत्पादन"],"हरित क्रांति का संबंध खाद्यान्न/कृषि उत्पादन बढ़ाने से है।"],
+["भारत का सबसे बड़ा राज्य (क्षेत्रफल) कौन सा है?","राजस्थान",["मध्य प्रदेश","महाराष्ट्र","उत्तर प्रदेश"],"क्षेत्रफल के आधार पर राजस्थान सबसे बड़ा राज्य है।"],
+["भारतीय रिजर्व बैंक की स्थापना कब हुई?","1935",["1947","1950","1920"],"RBI की स्थापना 1 अप्रैल 1935 को हुई।"],
+["पंचायती राज से संबंधित संविधान संशोधन कौन सा है?","73वाँ",["42वाँ","44वाँ","74वाँ"],"73वें संशोधन से पंचायती राज संस्थाओं को संवैधानिक दर्जा मिला।"],
+["भारत का राष्ट्रीय फूल कौन सा है?","कमल",["गुलाब","गेंदा","चमेली"],"कमल भारत का राष्ट्रीय फूल है।"],
+["संसद के दो सदन कौन से हैं?","लोकसभा और राज्यसभा",["विधानसभा और परिषद","लोकसभा और विधानसभा","राज्यसभा और पंचायत"],"भारतीय संसद राष्ट्रपति, लोकसभा और राज्यसभा से मिलकर बनती है।"],
+["भारत छोड़ो आंदोलन किस वर्ष शुरू हुआ?","1942",["1930","1919","1947"],"भारत छोड़ो आंदोलन अगस्त 1942 में शुरू हुआ।"],
+["भारत का राष्ट्रीय जलीय जीव कौन है?","गंगा डॉल्फिन",["मगरमच्छ","कछुआ","शार्क"],"गंगा नदी डॉल्फिन राष्ट्रीय जलीय जीव है।"],
+["क्षेत्रफल के आधार पर भारत का सबसे छोटा राज्य कौन है?","गोवा",["सिक्किम","त्रिपुरा","मणिपुर"],"गोवा क्षेत्रफल के आधार पर सबसे छोटा राज्य है।"],
+["भारत के प्रथम राष्ट्रपति कौन थे?","डॉ. राजेंद्र प्रसाद",["डॉ. सर्वपल्ली राधाकृष्णन","जवाहरलाल नेहरू","जाकिर हुसैन"],"डॉ. राजेंद्र प्रसाद भारत के प्रथम राष्ट्रपति थे।"],
+["झारखंड राज्य का गठन कब हुआ?","15 नवंबर 2000",["1 नवंबर 2000","26 जनवरी 2001","15 अगस्त 2000"],"झारखंड का गठन 15 नवंबर 2000 को हुआ।"],
+["झारखंड की राजधानी क्या है?","रांची",["दुमका","जमशेदपुर","धनबाद"],"रांची झारखंड की राजधानी है।"],
+["झारखंड का राज्य पशु कौन है?","हाथी",["बाघ","हिरण","गौर"],"झारखंड का राज्य पशु हाथी है।"],
+["झारखंड का राज्य फूल कौन सा है?","पलाश",["कमल","गुलाब","साल"],"पलाश झारखंड का राज्य पुष्प है।"],
+["भारत के संविधान की प्रारूप समिति के अध्यक्ष कौन थे?","डॉ. भीमराव आंबेडकर",["डॉ. राजेंद्र प्रसाद","जवाहरलाल नेहरू","सरदार पटेल"],"डॉ. आंबेडकर प्रारूप समिति के अध्यक्ष थे।"]
+];
+const gs = [
+["बल की SI इकाई क्या है?","न्यूटन",["जूल","वाट","पास्कल"],"बल की SI इकाई न्यूटन है।"],
+["पानी का रासायनिक सूत्र क्या है?","H₂O",["CO₂","O₂","NaCl"],"पानी में दो हाइड्रोजन और एक ऑक्सीजन परमाणु होता है।"],
+["मानव शरीर में रक्त पंप कौन करता है?","हृदय",["फेफड़ा","गुर्दा","यकृत"],"हृदय रक्त का संचार करता है।"],
+["प्रकाश संश्लेषण में पौधे कौन सी गैस लेते हैं?","कार्बन डाइऑक्साइड",["ऑक्सीजन","नाइट्रोजन","हाइड्रोजन"],"पौधे प्रकाश संश्लेषण में CO₂ लेते हैं।"],
+["विद्युत धारा की SI इकाई क्या है?","एम्पियर",["वोल्ट","ओम","वाट"],"विद्युत धारा की SI इकाई एम्पियर है।"],
+["मानव शरीर की सबसे बड़ी ग्रंथि कौन सी है?","यकृत",["थायरॉइड","अग्न्याशय","पीयूष"],"यकृत शरीर की सबसे बड़ी ग्रंथि है।"],
+["ध्वनि किस माध्यम में नहीं चल सकती?","निर्वात",["जल","वायु","लोहा"],"ध्वनि के संचरण के लिए माध्यम आवश्यक है।"],
+["सामान्य वायुदाब पर पानी का क्वथनांक कितना है?","100°C",["0°C","50°C"," boiling point 90°C"],"समुद्र तल पर सामान्य दाब में पानी 100°C पर उबलता है।"],
+["विटामिन C की कमी से कौन सा रोग होता है?","स्कर्वी",["रिकेट्स","बेरी-बेरी","रतौंधी"],"विटामिन C की कमी से स्कर्वी होता है।"],
+["मानव शरीर में सामान्यतः कितने गुणसूत्र होते हैं?","46",["23","44","48"],"मानव की सामान्य देह कोशिका में 46 गुणसूत्र होते हैं।"],
+["सबसे हल्की गैस कौन सी है?","हाइड्रोजन",["ऑक्सीजन","नाइट्रोजन","कार्बन डाइऑक्साइड"],"हाइड्रोजन सबसे हल्की गैस है।"],
+["धातुओं में सामान्यतः विद्युत का अच्छा चालक कौन है?","चाँदी",["सल्फर","फॉस्फोरस","लकड़ी"],"चाँदी विद्युत की बहुत अच्छी चालक है।"],
+["पौधों में जल का परिवहन मुख्यतः किससे होता है?","जाइलम",["फ्लोएम","रंध्र","क्लोरोफिल"],"जाइलम जड़ों से जल और खनिज ऊपर पहुँचाता है।"],
+["अम्ल नीले लिटमस को किस रंग में बदलता है?","लाल",["हरा","पीला","नीला"],"अम्ल नीले लिटमस को लाल करता है।"],
+["ओजोन का रासायनिक सूत्र क्या है?","O₃",["O₂","CO₂","H₂O"],"ओजोन ऑक्सीजन के तीन परमाणुओं से बनी है।"],
+["मानव शरीर में श्वसन का मुख्य अंग कौन सा है?","फेफड़े",["हृदय","आमाशय","गुर्दे"],"फेफड़ों में गैसों का आदान-प्रदान होता है।"],
+["तापमान की SI इकाई क्या है?","केल्विन",["सेल्सियस","फारेनहाइट","जूल"],"तापमान की SI इकाई केल्विन है।"],
+["कौन सा रक्त समूह सार्वत्रिक लाल कोशिका दाता माना जाता है?","O नेगेटिव",["AB पॉजिटिव","A पॉजिटिव","B नेगेटिव"],"O नेगेटिव को सामान्यतः सार्वत्रिक RBC दाता कहा जाता है।"],
+["पृथ्वी के सबसे निकट तारा कौन सा है?","सूर्य",["ध्रुव तारा","सिरियस","वेगा"],"सूर्य पृथ्वी के सबसे निकट का तारा है।"],
+["साधारण नमक का रासायनिक नाम क्या है?","सोडियम क्लोराइड",["सोडियम कार्बोनेट","कैल्शियम ऑक्साइड","पोटैशियम नाइट्रेट"],"NaCl सोडियम क्लोराइड है।"]
+];
+function shuffle(a,seed){let x=a.slice(),s=seed>>>0;for(let i=x.length-1;i>0;i--){s=(s*1664525+1013904223)>>>0;let j=s%(i+1);[x[i],x[j]]=[x[j],x[i]]}return x}
+function makeQuestion(raw,cat,idx,seed){let [q,ans,wrong,exp]=raw;let opts=shuffle([ans,...wrong],seed+idx);return {cat,q,opts,ans,exp}}
+function mathQs(set){let a=[];for(let i=0;i<10;i++){let n=set*7+i*3+12,kind=i%5,q,ans,exp,wrong;
+ if(kind===0){let x=n,y=(set%8)+3;ans=String(x+y);q=`${x} + ${y} का मान कितना है?`;exp=`${x}+${y}=${ans}`;}
+ if(kind===1){let x=n+20,y=(set%7)+4;ans=String(x-y);q=`${x} − ${y} का मान कितना है?`;exp=`${x}−${y}=${ans}`;}
+ if(kind===2){let x=(set%9)+4,y=(i%4)+3;ans=String(x*y);q=`${x} × ${y} का मान कितना है?`;exp=`${x}×${y}=${ans}`;}
+ if(kind===3){let y=(set%6)+2,x=y*((i%5)+4);ans=String(x/y);q=`${x} ÷ ${y} का मान कितना है?`;exp=`${x}÷${y}=${ans}`;}
+ if(kind===4){let x=(set%5+2)*10;ans=String(x/5);q=`${x} का 20% कितना होगा?`;exp=`${x}×20/100=${ans}`;}
+ let v=Number(ans);wrong=[String(v+2),String(Math.max(0,v-2)),String(v+5)];a.push(makeQuestion([q,ans,wrong,exp],"गणित",i,set*101+i));
+ }return a}
+function reasoningQs(set){let a=[];for(let i=0;i<10;i++){let q,ans,wrong,exp;let n=set+i+4;
+ switch(i%5){
+ case 0: q=`श्रृंखला पूरी करें: ${n}, ${n+2}, ${n+4}, ?`;ans=String(n+6);wrong=[String(n+5),String(n+7),String(n+8)];exp="हर पद में 2 जोड़ा गया है।";break;
+ case 1: q=`यदि CAT को DBU लिखा जाए, तो DOG को कैसे लिखेंगे?`;ans="EPH";wrong=["EOG","DPH","FQI"];exp="हर अक्षर के बाद वाला अक्षर लिखा गया है।";break;
+ case 2: q=`इनमें से अलग कौन है: आम, केला, गाजर, सेब?`;ans="गाजर";wrong=["आम","केला","सेब"];exp="गाजर सब्जी है, बाकी फल हैं।";break;
+ case 3: q=`एक सप्ताह में कितने दिन होते हैं?`;ans="7";wrong=["5","6","8"];exp="एक सप्ताह में सात दिन होते हैं।";break;
+ default:q=`यदि आज सोमवार है, तो 3 दिन बाद कौन सा दिन होगा?`;ans="गुरुवार";wrong=["बुधवार","शुक्रवार","शनिवार"];exp="सोमवार के बाद मंगलवार, बुधवार और गुरुवार।";
+ }a.push(makeQuestion([q,ans,wrong,exp],"रीजनिंग",i,set*211+i))}
+ return a}
+function buildSet(s){let arr=[];for(let i=0;i<15;i++)arr.push(makeQuestion(gk[(s*3+i)%gk.length],"सामान्य ज्ञान",i,s*13+i));for(let i=0;i<15;i++)arr.push(makeQuestion(gs[(s*5+i)%gs.length],"सामान्य विज्ञान",i,s*17+i));arr.push(...mathQs(s),...reasoningQs(s));return shuffle(arr,s*997)}
+let currentSet=1,questions=[],answers={},marked={},pos=0,remaining=5400,interval=null;
+const $=id=>document.getElementById(id);
+for(let i=1;i<=60;i++){let b=document.createElement('button');b.className='set';b.textContent='Set '+i;b.onclick=()=>start(i);$('sets').appendChild(b)}
+function start(s){currentSet=s;questions=buildSet(s);answers={};marked={};pos=0;remaining=5400;$('home').classList.add('hidden');$('result').classList.add('hidden');$('test').classList.remove('hidden');if(interval)clearInterval(interval);render();interval=setInterval(()=>{remaining--;let m=Math.floor(remaining/60),sec=remaining%60;$('timer').textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');if(remaining<=0)finish()},1000)}
+function render(){let q=questions[pos];$('setTitle').textContent='Railway Group D · Set '+currentSet;$('subject').textContent=q.cat;$('qcount').textContent=`प्रश्न ${pos+1}/50`;$('bar').style.width=((pos+1)/50*100)+'%';$('answered').textContent='हल किए: '+Object.keys(answers).length;$('question').textContent=(pos+1)+'. '+q.q;$('options').innerHTML='';q.opts.forEach((o,i)=>{let l=document.createElement('label');l.className='option'+(answers[pos]===o?' selected':'');let inp=document.createElement('input');inp.type='radio';inp.name='answer';inp.checked=answers[pos]===o;inp.onchange=()=>{answers[pos]=o;render()};let t=document.createElement('span');t.textContent=String.fromCharCode(65+i)+'. '+o;l.append(inp,t);$('options').append(l)});$('prev').disabled=pos===0;$('next').textContent=pos===49?'अंतिम प्रश्न':'अगला';$('mark').textContent=marked[pos]?'चिह्न हटाएँ':'बाद में देखें'}
+$('prev').onclick=()=>{if(pos>0){pos--;render()}};$('next').onclick=()=>{if(pos<49){pos++;render()}else alert('यह अंतिम प्रश्न है। टेस्ट जमा करें।')};$('mark').onclick=()=>{marked[pos]=!marked[pos];render()};$('submit').onclick=()=>{if(confirm('क्या आप टेस्ट जमा करना चाहते हैं?'))finish()};
+function finish(){if(interval)clearInterval(interval);let right=0,wrong=0,skip=0;questions.forEach((q,i)=>{if(!answers[i])skip++;else if(answers[i]===q.ans)right++;else wrong++});let score=right-wrong/3,percent=Math.max(0,score/50*100);$('test').classList.add('hidden');$('result').classList.remove('hidden');$('score').textContent=score.toFixed(2)+' / 50';$('summary').textContent=`Set ${currentSet} · कुल अंक (−⅓ नेगेटिव मार्किंग सहित)`;$('right').textContent=right;$('wrong').textContent=wrong;$('skip').textContent=skip;$('percent').textContent=percent.toFixed(1)+'%';$('review').classList.add('hidden');}
+$('reviewBtn').onclick=()=>{let box=$('reviewList');box.innerHTML='';questions.forEach((q,i)=>{let d=document.createElement('div');d.className='review';let status=!answers[i]?'छोड़ा':answers[i]===q.ans?'सही':'गलत';let cls=!answers[i]?'muted':answers[i]===q.ans?'correct':'wrong';d.innerHTML=`<b>${i+1}. ${q.q}</b><p class="${cls}">${status}</p>`;let p=document.createElement('p');p.textContent='आपका उत्तर: '+(answers[i]||'नहीं दिया')+' | सही उत्तर: '+q.ans;d.append(p);let e=document.createElement('small');e.className='muted';e.textContent='व्याख्या: '+q.exp;d.append(e);box.append(d)});$('review').classList.remove('hidden');$('review').scrollIntoView({behavior:'smooth'})};
+$('homeBtn').onclick=()=>{$('result').classList.add('hidden');$('home').classList.remove('hidden')};
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script></body></html>
